@@ -1,0 +1,1 @@
+- Claude-specific readiness requirement remains pending verification.
