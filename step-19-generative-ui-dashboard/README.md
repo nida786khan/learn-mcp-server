@@ -1,8 +1,8 @@
-# Step 19: Generative UI: An Intent-Driven Sales Dashboard
+﻿# Step 19: Generative UI: An Intent-Driven Sales Dashboard
 
 Put the bootcamp's north star to work on the sales server. A user asks in plain language, for example "show me last quarter's sales forecast", and the model chooses and fills the right widget with live Neon data, in both Claude and ChatGPT.
 
-> 🏬 **Stockroom's ask:** Stockroom's customers' managers don't want to learn a dashboard. They want to ask "how did we do last quarter?" and get the right screen. This is the feature Stockroom will sell on.
+> ðŸ¬ **Stockroom's ask:** Stockroom's customers' managers don't want to learn a dashboard. They want to ask "how did we do last quarter?" and get the right screen. This is the feature Stockroom will sell on.
 
 ## Learn first
 
@@ -45,6 +45,8 @@ This is the bootcamp's north star, Generative UI + MCP: an app built around inte
 
 A complete, deployed sales-insights server where the dashboard is generated from the user's intent.
 
+The browser workspace is available at `/`; the MCP endpoint remains `/mcp`. The workspace discovers tools, resources and prompts from the server and can call them using a valid bearer token you provide. It does not issue tokens; the token stays in browser memory and is cleared when you disconnect or reload. Set the non-secret Wrangler variable `DASHBOARD_ENVIRONMENT` to `staging` or `production` in the matching environment to label it; otherwise a remote deployment is shown as unclassified.
+
 ## Key concepts
 
 - **Intent over navigation**: No menus. The request drives the interface.
@@ -67,7 +69,7 @@ A complete, deployed sales-insights server where the dashboard is generated from
 
 ## Build it with Claude Code
 
-> 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Read Stockroom's ask and the submission checklist first, paste the prompts below as your brief, then improve, check and commit with the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step).
+> ðŸ§­ **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Read Stockroom's ask and the submission checklist first, paste the prompts below as your brief, then improve, check and commit with the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step).
 
 Every step is built with **Claude in a thread of your bootcamp's Claude project**, working on your local clone (see [How we work](../README.md#how-we-work-local-first-human-in-the-loop)). Follow the instructions in order and paste each prompt into the thread. Read what Claude proposes before you approve it, because understanding the code is the point. Claude never commits or pushes: you review the changes, then commit and push them in GitHub Desktop. The prompts use Anthropic's `build-mcp-server` and `build-mcp-app` skills (see [Built-in skills](../README.md#built-in-skills)).
 
@@ -114,7 +116,7 @@ Summarize where generative UI worked well and where a fixed UI would have been b
 
 ## Practice questions
 
-> 📝 **Practice in the CCDV-F 1.1 style.** Ten scenario questions, written like the exam's: each has four options and one right answer. Answer them on your own, without AI and without your code open, in about two minutes each. Write your answers on one line in this step's `NOTES.md` (for example `Practice: 1 B, 2 D, 3 A, …`) before you open the answers, then mark them. They were written for this bootcamp, so they are not the exam's own questions, and they aren't graded: they add nothing to this step's submission checklist. If you miss one, read the book section its answer names. [Step 22](../step-22-know-the-exam/) brings your scores together by exam domain.
+> ðŸ“ **Practice in the CCDV-F 1.1 style.** Ten scenario questions, written like the exam's: each has four options and one right answer. Answer them on your own, without AI and without your code open, in about two minutes each. Write your answers on one line in this step's `NOTES.md` (for example `Practice: 1 B, 2 D, 3 A, â€¦`) before you open the answers, then mark them. They were written for this bootcamp, so they are not the exam's own questions, and they aren't graded: they add nothing to this step's submission checklist. If you miss one, read the book section its answer names. The [CCDV-F skills map](../docs/ccdv-f-skills-map.md) maps the practice to exam domains.
 
 **1.** A manager asks "how did we do last quarter?". The server has a sales chart, a KPI card and an orders table. Which design lets the model build the right screen safely? *Choose one.*
 
@@ -130,7 +132,7 @@ Summarize where generative UI worked well and where a fixed UI would have been b
 - **C.** Ask the model to confirm the company before answering the widget
 - **D.** Ignore the company in the request and use the signed-in user's company
 
-**3.** A product name like `<script>…</script>` appears in a dashboard KPI card and runs. What is the right fix in the widget? *Choose one.*
+**3.** A product name like `<script>â€¦</script>` appears in a dashboard KPI card and runs. What is the right fix in the widget? *Choose one.*
 
 - **A.** Render names as text with React, never as raw HTML
 - **B.** Escape angle brackets in names when they are saved
@@ -215,7 +217,7 @@ Summarize where generative UI worked well and where a fixed UI would have been b
 
 ## Submission checklist
 
-Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ Do not open a pull request to the bootcamp repo.
+Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). â›” Do not open a pull request to the bootcamp repo.
 
 - [ ] Your fork is synced with the bootcamp repo
 - [ ] All code for this step is in `step-19-generative-ui-dashboard/` and pushed to your fork
@@ -227,7 +229,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] Screenshots are committed in this step's folder as `claude.png` and `chatgpt.png` (add more files if you need them, and crop out anything private), showing two different intents producing two different dashboard widgets in **Claude** and **ChatGPT**
 - [ ] NOTES.md starts with this step's live `/mcp` URL
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
-- [ ] Tagged `step-19-done` and pushed (in GitHub Desktop: **History**, right-click the commit, **Create Tag…**, then **Push origin**)
+- [ ] Tagged `step-19-done` and pushed (in GitHub Desktop: **History**, right-click the commit, **Create Tagâ€¦**, then **Push origin**)
 - [ ] Submitted once through the [form](https://forms.gle/u1m8F7UjDJxk3J9M6), or your response there updated: fork URL, the last step you completed and its live server URL (see [SUBMITTING.md](../SUBMITTING.md#8-submit-your-work))
 
 ## References
@@ -237,4 +239,4 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 
 ---
 
-← [Step 18: Deploying and Testing on claude.ai, Claude Desktop and ChatGPT](../step-18-deploy-and-test/) · [Roadmap](../README.md#roadmap) · [Step 20: Billing and Distribution: Charging for Your Server and Listing It](../step-20-billing-and-distribution/) →
+â† [Step 18: Deploying and Testing on claude.ai, Claude Desktop and ChatGPT](../step-18-deploy-and-test/) Â· [Roadmap](../README.md#roadmap) Â· [Step 20: Billing and Distribution: Charging for Your Server and Listing It](../step-20-billing-and-distribution/) â†’

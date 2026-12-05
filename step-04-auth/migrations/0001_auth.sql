@@ -1,0 +1,2 @@
+-- Better Auth generates its own D1 migrations. This placeholder documents the required binding.
+-- Run npx auth generate in a configured Better Auth project, then apply the generated migrations.

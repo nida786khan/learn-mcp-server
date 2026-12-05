@@ -1,0 +1,9 @@
+﻿BETTER_AUTH_SECRET=replace-with-a-generated-local-secret
+BETTER_AUTH_URL=http://localhost:8787
+WORKERS_AI_API_TOKEN=replace-with-placeholder-only
+AUTH_TOKEN_SECRET=replace-with-at-least-32-random-local-bytes
+CONFIRMATION_HMAC_KEY=replace-with-a-different-32-byte-local-key
+STRIPE_SECRET_KEY=sk_test_replace-with-your-own-test-key
+STRIPE_WEBHOOK_SECRET=whsec_replace-with-your-own-test-secret
+AUTH_TOKEN_SECRET=replace-with-a-random-32-byte-or-longer-secret
+CONFIRMATION_HMAC_KEY=replace-with-a-different-random-32-byte-or-longer-secret

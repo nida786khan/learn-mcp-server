@@ -1,0 +1,14 @@
+﻿[
+  {"company":"org-a","question":"What is the discount limit for a new customer?","expected":{"document":"discounts.md","line":1}},
+  {"company":"org-a","question":"How long can an opened item be returned?","expected":{"document":"returns.md","line":3}},
+  {"company":"org-a","question":"What are the credit terms?","expected":"abstain"},
+  {"company":"org-a","question":"What is the return window for damaged goods?","expected":{"document":"returns.md","line":3}},
+  {"company":"org-a","question":"Which discount applies to a first buyer?","expected":{"document":"discounts.md","line":1}},
+  {"company":"org-a","question":"What is the weather in Karachi?","expected":"abstain"},
+  {"company":"org-b","question":"What is the first customer discount limit?","expected":{"document":"discounts.md","line":1}},
+  {"company":"org-b","question":"How long may an opened item be returned?","expected":{"document":"returns.md","line":3}},
+  {"company":"org-b","question":"What are the invoice terms?","expected":"abstain"},
+  {"company":"org-b","question":"Which discount is for a new account?","expected":{"document":"discounts.md","line":1}},
+  {"company":"org-b","question":"How long is a return for an opened box?","expected":{"document":"returns.md","line":3}},
+  {"company":"org-b","question":"What happens on the moon?","expected":"abstain"}
+]

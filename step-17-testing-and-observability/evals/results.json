@@ -1,0 +1,11 @@
+{
+  "generatedAt": "2026-12-04T16:26:56.548Z",
+  "choiceOnly": {
+    "status": "skipped",
+    "reason": "MCP_STAGING_URL is not set."
+  },
+  "liveReadOnly": {
+    "status": "skipped",
+    "reason": "MCP_STAGING_URL is not set."
+  }
+}

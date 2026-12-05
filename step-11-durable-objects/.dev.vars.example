@@ -1,0 +1,3 @@
+BETTER_AUTH_SECRET=replace-with-a-generated-local-secret
+BETTER_AUTH_URL=http://localhost:8787
+WORKERS_AI_API_TOKEN=replace-with-placeholder-only

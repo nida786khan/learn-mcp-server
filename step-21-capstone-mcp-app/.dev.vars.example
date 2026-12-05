@@ -1,0 +1,8 @@
+﻿BETTER_AUTH_SECRET=replace-with-a-generated-local-secret
+BETTER_AUTH_URL=http://localhost:8787
+WORKERS_AI_API_TOKEN=replace-with-placeholder-only
+
+AUTH_TOKEN_SECRET=replace-with-at-least-32-random-local-bytes
+CONFIRMATION_HMAC_KEY=replace-with-a-different-32-byte-local-key
+DEMO_SESSION_SECRET=replace-with-a-separate-32-byte-local-demo-session-key
+

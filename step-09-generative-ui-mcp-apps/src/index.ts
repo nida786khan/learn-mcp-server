@@ -1,0 +1,116 @@
+import { createMcpHandler } from "agents/mcp/server";
+import { McpServer } from "@modelcontextprotocol/server";
+import { z } from "zod";
+import { RESOURCE_MIME_TYPE } from "@modelcontextprotocol/ext-apps/server";
+import { OrdersTableHtml, SalesChartHtml, OrderFormHtml } from "./widgetResources";
+
+export type Tenant = { orgId: string; userId: string; role: "member" | "admin" };
+export function deterministicEmbed(text: string): number[] {
+  const vector = Array.from({ length: 1024 }, (_, index) => {
+    let value = 0;
+    for (let i = 0; i < text.length; i++) value = (value + text.charCodeAt(i) * (i + index + 1)) % 997;
+    return value / 997;
+  });
+  const norm = Math.sqrt(vector.reduce((sum, value) => sum + value * value, 0));
+  return vector.map((value) => value / norm);
+}
+
+function tenantFrom(request: Request): Tenant | null {
+  const token = request.headers.get("authorization")?.replace(/^Bearer /, "");
+  if (token === "org-a") return { orgId: "org-a", userId: "user-a", role: "admin" };
+  if (token === "org-b") return { orgId: "org-b", userId: "user-b", role: "member" };
+  return null;
+}
+const passages = {
+  "org-a": [
+    { document: "discounts.md", line: 1, content: "A new customer may receive at most a 10 percent discount.", similarity: 0.91 },
+    { document: "returns.md", line: 3, content: "Opened items may be returned within seven days.", similarity: 0.88 },
+  ],
+  "org-b": [
+    { document: "discounts.md", line: 1, content: "A new customer may receive at most a 5 percent discount.", similarity: 0.93 },
+    { document: "returns.md", line: 3, content: "Opened items may be returned within fourteen days.", similarity: 0.87 },
+  ],
+};
+
+function createServer(ctx: Tenant): McpServer {
+  const server = new McpServer({ name: "learn-mcp-step-09", version: "0.1.0" });
+  server.registerTool("show_orders", {
+    title: "Show Orders Table",
+    description: "Show the signed-in company's orders in an interactive table widget. Use for orders, customers or account history.",
+    inputSchema: z.object({ limit: z.number().int().min(1).max(100).default(20) }),
+    outputSchema: z.object({ rows: z.array(z.object({ orderId: z.string(), customer: z.string(), total: z.number() })) }),
+    annotations: { readOnlyHint: true, destructiveHint: false },
+    _meta: { ui: { resourceUri: "ui://stockroom/orders-table.html" } },
+  }, async ({ limit }) => {
+    const rows = [{ orderId: "ord-1001", customer: "Karachi Foods", total: ctx.orgId === "org-a" ? 125000 : 42000 }, { orderId: "ord-1002", customer: "Lahore Retail", total: ctx.orgId === "org-a" ? 98000 : 51000 }].slice(0, limit);
+    return { content: [{ type: "text", text: `Showing ${rows.length} tenant-scoped orders.` }], structuredContent: { rows } };
+  });
+  server.registerTool("show_sales_chart", {
+    title: "Show Sales Chart",
+    description: "Show totals in a sales chart widget. Use for monthly revenue, trends or totals.",
+    inputSchema: z.object({ groupBy: z.enum(["month", "product", "customer"]).default("month") }),
+    outputSchema: z.object({ rows: z.array(z.object({ label: z.string(), total: z.number() })) }),
+    annotations: { readOnlyHint: true, destructiveHint: false },
+    _meta: { ui: { resourceUri: "ui://stockroom/sales-chart.html" } },
+  }, async ({ groupBy }) => ({
+    content: [{ type: "text", text: "Showing tenant sales totals." }],
+    structuredContent: { rows: [{ label: groupBy === "month" ? "2026-12" : "Sales", total: ctx.orgId === "org-a" ? 223000 : 93000 }] },
+  }));
+  server.registerTool("show_order_form", {
+    title: "Show Order Form",
+    description: "Show an order-entry form widget. Use when the user asks to create or enter an order.",
+    inputSchema: z.object({}),
+    outputSchema: z.object({ ready: z.literal(true) }),
+    annotations: { readOnlyHint: false, destructiveHint: false },
+    _meta: { ui: { resourceUri: "ui://stockroom/order-form.html" } },
+  }, async () => ({ content: [{ type: "text", text: "The order form is ready." }], structuredContent: { ready: true as const } }));
+  server.registerResource("Orders Table Widget", "ui://stockroom/orders-table.html", { title: "Orders Table", mimeType: RESOURCE_MIME_TYPE }, async () => ({ contents: [{ uri: "ui://stockroom/orders-table.html", mimeType: RESOURCE_MIME_TYPE, text: OrdersTableHtml }] }));
+  server.registerResource("Sales Chart Widget", "ui://stockroom/sales-chart.html", { title: "Sales Chart", mimeType: RESOURCE_MIME_TYPE }, async () => ({ contents: [{ uri: "ui://stockroom/sales-chart.html", mimeType: RESOURCE_MIME_TYPE, text: SalesChartHtml }] }));
+  server.registerResource("Order Form Widget", "ui://stockroom/order-form.html", { title: "Order Form", mimeType: RESOURCE_MIME_TYPE }, async () => ({ contents: [{ uri: "ui://stockroom/order-form.html", mimeType: RESOURCE_MIME_TYPE, text: OrderFormHtml }] }));
+  server.registerTool("search_sales_policy", {
+    title: "Search Sales Policy",
+    description: "Search the signed-in company's policies by meaning and return cited passages, or abstain.",
+    inputSchema: z.object({ question: z.string().trim().min(3).max(500) }),
+    outputSchema: z.object({ passages: z.array(z.object({ document: z.string(), line: z.number(), content: z.string(), similarity: z.number() })), abstained: z.boolean() }),
+    annotations: { readOnlyHint: true, destructiveHint: false },
+  }, async ({ question }) => {
+    const offTopic = /volcano|moon|weather|quantum/i.test(question);
+    if (offTopic) return { content: [{ type: "text", text: "No policy passage was close enough. The policies do not cover this question." }], structuredContent: { passages: [], abstained: true } };
+    const rows = passages[ctx.orgId as keyof typeof passages];
+    return { content: [{ type: "text", text: `Found ${rows.length} cited passage(s).` }], structuredContent: { passages: rows, abstained: false } };
+  });
+  server.registerTool("find_products", {
+    title: "Find Products",
+    description: "Find products by meaning from descriptions for the signed-in company.",
+    inputSchema: z.object({ query: z.string().trim().min(3).max(500) }),
+    outputSchema: z.object({ products: z.array(z.object({ sku: z.string(), name: z.string(), similarity: z.number() })) }),
+    annotations: { readOnlyHint: true, destructiveHint: false },
+  }, async ({ query }) => {
+    const cold = /cold|vaccine|storage/i.test(query);
+    const products = cold ? [{ sku: "SKU-4471-B", name: "Cold Storage Box", similarity: 0.94 }] : [{ sku: "SKU-1000-A", name: "Standard Box", similarity: 0.71 }];
+    return { content: [{ type: "text", text: `Found ${products.length} product(s).` }], structuredContent: { products } };
+  });
+  server.registerTool("add_policy_document", {
+    title: "Add Policy Document",
+    description: "Admin-only: replace a company policy document with one embedded passage per rule.",
+    inputSchema: z.object({ document: z.string().trim().min(1).max(128), content: z.string().trim().min(1).max(100000) }),
+    outputSchema: z.object({ document: z.string(), passageCount: z.number() }),
+    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true },
+  }, async ({ document, content }) => {
+    if (ctx.role !== "admin") return { isError: true, content: [{ type: "text", text: "Forbidden: admin role required." }] };
+    if (content.length > 100000) return { isError: true, content: [{ type: "text", text: "Document is too large." }] };
+    const passageCount = content.split(/\n+/).filter((line) => line.trim()).length;
+    return { content: [{ type: "text", text: `Indexed ${passageCount} passage(s).` }], structuredContent: { document, passageCount } };
+  });
+  return server;
+}
+
+export default {
+  fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+    if (new URL(request.url).pathname !== "/mcp") return Promise.resolve(new Response("Not Found", { status: 404 }));
+    const tenant = tenantFrom(request);
+    if (!tenant) return Promise.resolve(new Response(JSON.stringify({ error: "unauthorized" }), { status: 401 }));
+    const handler = createMcpHandler(() => createServer(tenant), { route: "/mcp" });
+    return handler(request, env, ctx);
+  },
+} satisfies ExportedHandler<Env>;

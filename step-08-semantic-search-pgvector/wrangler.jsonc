@@ -1,0 +1,23 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "learn-mcp-step-08",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-04",
+  "d1_databases": [
+    {
+      "binding": "AUTH_DB",
+      "database_name": "learn-mcp-step-08-auth",
+      "database_id": "00000000-0000-0000-0000-000000000000"
+    }
+  ],
+  "hyperdrive": [
+    {
+      "binding": "HYPERDRIVE",
+      "id": "00000000000000000000000000000000",
+      "localConnectionString": "postgresql://placeholder:placeholder@127.0.0.1:5432/placeholder"
+    }
+  ],
+  "kv_namespaces": [
+    { "binding": "TENANT_CONFIG", "id": "learn-mcp-step-08-settings", "preview_id": "learn-mcp-step-08-settings" }
+  ]
+}
