@@ -8,29 +8,29 @@
                    "binding":  "ASSETS",
                    "run_worker_first":  [
                                             "/dashboard-config",
-                                             "/mcp*",
-                                             "/demo/*"
+                                            "/mcp*",
+                                            "/demo/*"
                                         ]
                },
     "d1_databases":  [
                          {
                              "binding":  "AUTH_DB",
                              "database_name":  "learn-mcp-step-21-auth",
-                             "database_id":  "00000000-0000-0000-0000-000000000000"
+                             "database_id":  "81b48b49-bb90-4d0c-b5ac-1af26252ce55"
                          }
                      ],
     "hyperdrive":  [
                        {
                            "binding":  "HYPERDRIVE",
-                           "id":  "00000000000000000000000000000000",
+                           "id":  "95f142c42afc4c429d4f04a9a71054cc",
                            "localConnectionString":  "postgresql://placeholder:placeholder@127.0.0.1:5432/placeholder"
                        }
                    ],
     "kv_namespaces":  [
                           {
                               "binding":  "TENANT_CONFIG",
-                              "id":  "learn-mcp-step-21-settings",
-                              "preview_id":  "learn-mcp-step-21-settings"
+                              "id":  "f6bd308c336b483fa7939e684bd0be5d",
+                              "preview_id":  "f6bd308c336b483fa7939e684bd0be5d"
                           }
                       ],
     "durable_objects":  {
